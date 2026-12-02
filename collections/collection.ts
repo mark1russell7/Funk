@@ -3,7 +3,8 @@ import { isFound, none, Optional, some } from "../optional/optional";
 export type CollectionType<T> = T[] | Set<T>;
 
 export class Collection<T, I extends CollectionType<T> = CollectionType<T>> {
-    constructor(private iterable : I) { }
+    private readonly iterable : I;
+    constructor(iterable : I) { this.iterable = iterable; }
     map<K>(f : (value : T) => K) : Collection<K, Set<K>> {
         let newSet = new Set<K>();
         for (let v of this.iterable) newSet.add(f(v));

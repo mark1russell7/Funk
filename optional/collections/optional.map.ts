@@ -5,7 +5,7 @@ export  class      OptionalMap      <K, V          >
         extends    Map              <K, Optional<V>> 
         implements UnitalOptionalMap<K, V          >
 {
-    get(key: K): Optional<V> 
+    override get(key: K): Optional<V> 
     {
         return super.get(key) ?? none<V>();
     }

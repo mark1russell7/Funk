@@ -1,18 +1,25 @@
 # The CI of this repository. The job ci is the shared CI of mark1russell7 (reusable-ci.yml of mark1russell7/template,
-# its CI.md). It runs each standard script that package.json has: typecheck, test, the build of the site and lint:ste.
+# its CI.md). It runs each standard script that package.json has: typecheck, test, the build of the site, lint:ste and check:conventions.
 # The scheduled Pages build also reads the runs of this workflow (the action green-main).
-# The root has no script check:conventions yet.
+# The root script check:conventions runs the conventions check of @mark1russell7/conventions.
 name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+  # A person starts a run on a branch with no pull request: gh workflow run ci.yml --ref <branch>
+  workflow_dispatch:
 
 permissions: {}
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
   ci:
