@@ -15,7 +15,9 @@
   },
   "include": [
     "src/**/*",
-    "*.config.ts"
+    "*.config.ts",
+    "../memo.ts",
+    "../monads/top.ts"
   ],
   "exclude": []
 }

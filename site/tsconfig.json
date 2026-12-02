@@ -9,13 +9,11 @@
     "isolatedDeclarations": false,
     "declaration": false,
     "declarationMap": false,
-    // The site imports the library source, and this source does not obey these five rules.
+    // The site imports the library source, and this source does not obey these three rules.
     // These flags keep the library unchanged. Each other strict rule stays on.
     "verbatimModuleSyntax": false,
-    "erasableSyntaxOnly": false,
     "noUnusedLocals": false,
     "noUnusedParameters": false,
-    "noImplicitOverride": false,
     "types": [
       "vite/client",
       "node"
